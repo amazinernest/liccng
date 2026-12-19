@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { CHURCH, IMG } from '@/lib/content';
 
@@ -9,8 +11,8 @@ export const revalidate = 86400;
 export default async function OgImage() {
   let photo: string | null = null;
   try {
-    const res = await fetch(IMG.hero);
-    if (res.ok) photo = `data:image/jpeg;base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`;
+    const file = await readFile(path.join(process.cwd(), 'public', IMG.hero));
+    photo = `data:image/jpeg;base64,${file.toString('base64')}`;
   } catch { /* fall back to plain background */ }
   return new ImageResponse(
     (

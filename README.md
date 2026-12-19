@@ -15,8 +15,8 @@ Everything (service times, events, pastors, ministries, giving accounts, latest 
 
 - **Events:** add an entry to `EVENTS` (date as `YYYY-MM-DD`). Past events move to “Earlier this year” automatically.
 - **Latest message:** change `LATEST_MESSAGE` (the `youtubeId` is the code after `v=` in the YouTube link).
-- **Photos:** currently served from the church’s media library on liccng.org (`IMG` in `content.ts`).
-  Before the old WordPress site is switched off, copy these images into `public/images` and update the paths.
+- **Photos:** stored in `public/images` (copied from the old WordPress media library and resized for the web).
+  To add or replace one, put the file in `public/images` and update its path in `IMG` or `PASTORS` in `content.ts`.
 
 ## Contact form
 The form opens the visitor’s email app with the message addressed to info@liccng.org — no server or

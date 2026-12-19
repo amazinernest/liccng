@@ -35,7 +35,7 @@ export const CHURCH = {
 
 
 /** Church photography (served from the church's own media library). */
-const U = 'https://liccng.org/wp-content/uploads/';
+const U = '/images/';
 export const IMG = {
   hero: U + '2026/05/682950975_960724196681519_6146758316523874622_n.jpg',
   joy: U + '2026/03/644230691_916180547802551_8454501653494205698_n.jpg',
