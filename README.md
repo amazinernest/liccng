@@ -1,7 +1,7 @@
 # Lighthouse International Christian Centre (LICC) — website
 
 Website for **Lighthouse International Christian Centre**, Light Cathedral, Samonda, Ibadan.
-Designed and developed by [E65Web](https://www.e65web.com.ng/).
+Designed and developed by the LICC Web Team.
 
 Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4, with GSAP/Lenis motion. Hosted on Vercel.
 

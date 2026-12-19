@@ -2,7 +2,7 @@
   "name": "liccng",
   "version": "1.0.0",
   "private": true,
-  "description": "Lighthouse International Christian Centre (LICC) website. Designed and developed by E65Web.",
+  "description": "Lighthouse International Christian Centre (LICC) website. Designed and developed by the LICC Web Team.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -78,7 +78,7 @@ export function Footer() {
       <div className="relative border-t border-rule-dark bg-ink">
         <div className="container-x flex flex-col gap-3 py-6 text-[0.8125rem] text-mist md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {CHURCH.name}. All rights reserved.</p>
-          <p>Designed and developed by <a href="https://www.e65web.com.ng/" target="_blank" rel="noopener" className="link-u inline-block py-1 text-white/90 hover:text-white">E65Web</a></p>
+          <p>Designed and developed by <span className="text-white/90">LICC Web Team</span></p>
         </div>
       </div>
     </footer>
