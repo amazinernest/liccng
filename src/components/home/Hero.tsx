@@ -27,7 +27,7 @@ export function Hero() {
         </h1>
         <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-[minmax(0,30rem)_1fr] md:items-end">
           <p className="hero-fade text-lead text-[#e4dccd]" style={{ ['--d' as string]: '0.45s' }}>
-            {CHURCH.statement} Join us at {CHURCH.venue}, Samonda, Ibadan — or wherever you are, online.
+            {CHURCH.statement} Join us at {CHURCH.venue}, Samonda, Ibadan, or online wherever you are.
           </p>
           <div className="hero-fade flex flex-wrap gap-3 md:justify-end" style={{ ['--d' as string]: '0.6s' }}>
             <ButtonLink href="/visit" variant="signal" magnetic>Plan a visit</ButtonLink>

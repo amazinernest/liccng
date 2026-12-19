@@ -13,7 +13,7 @@ export default function PastorsPage() {
   const [lead, ...rest] = PASTORS;
   return (
     <>
-      <PageHero tag="Our pastors" crumbs={[{ name: 'Pastors', path: '/pastors' }]} title={<>Shepherds of <span className="serif-accent text-emerald">the house.</span></>} intro={<p>The pastoral team that leads and cares for the LICC family.</p>} />
+      <PageHero tag="Our pastors" crumbs={[{ name: 'Pastors', path: '/pastors' }]} title={<>Meet our <span className="serif-accent text-emerald">pastors.</span></>} intro={<p>The pastors who lead and care for the LICC family.</p>} />
       <section className="bg-paper pb-[clamp(4rem,8vw,7rem)]" data-header-theme="light">
         <div className="container-x">
           <article id={lead.slug} className="grid scroll-mt-28 gap-10 rounded-sm bg-ink p-4 text-white md:grid-cols-[0.9fr_1.1fr] md:items-end md:p-6">

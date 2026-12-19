@@ -10,7 +10,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const { subject } = await searchParams;
   return (
     <>
-      <PageHero tag="Contact" crumbs={[{ name: 'Contact', path: '/contact' }]} title={<>We’d love to <span className="serif-accent text-emerald">hear from you.</span></>} intro={<p>Call, email or visit — or send a message below.</p>} />
+      <PageHero tag="Contact" crumbs={[{ name: 'Contact', path: '/contact' }]} title={<>We’d love to <span className="serif-accent text-emerald">hear from you.</span></>} intro={<p>Call us, send an email, visit, or write to us below.</p>} />
       <section className="bg-paper pb-[clamp(5rem,11vw,10rem)]" data-header-theme="light">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <ul className="h-fit border-t border-rule">

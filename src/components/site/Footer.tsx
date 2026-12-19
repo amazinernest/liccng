@@ -21,7 +21,7 @@ export function Footer() {
           <div>
             <span className="tag tag-dark tag-dot" data-reveal>Sundays · 7:30 AM & 8:30 AM</span>
             <h2 className="mt-6 text-h1 text-white" data-split>
-              There’s a seat for you. <span className="serif-accent text-signal">Welcome home.</span>
+              Come and worship with us. <span className="serif-accent text-signal">Welcome home.</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-3 md:justify-end" data-reveal>

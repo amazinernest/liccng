@@ -24,7 +24,7 @@ export function ContactForm({ subject }: { subject?: string }) {
     if (message.length < 5) errs.message = 'Please write a short message';
     setErrors(errs);
     if (Object.keys(errs).length) return;
-    const body = `${message}\n\n— ${name}${phone ? `\nPhone: ${phone}` : ''}`;
+    const body = `${message}\n\nFrom: ${name}${phone ? `\nPhone: ${phone}` : ''}`;
     window.location.href = `mailto:${CHURCH.email}?subject=${encodeURIComponent(topic || 'Message from the LICC website')}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }

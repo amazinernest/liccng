@@ -52,7 +52,7 @@ export function Header() {
       <header className={`fixed inset-x-0 top-0 z-[100] transition-transform duration-500 ease-[var(--ease-out-expo)] ${hidden && !menu ? '-translate-y-full' : ''}`}>
         <div className={`absolute inset-0 -z-10 transition-opacity duration-500 ${scrolled && !menu ? 'opacity-100' : 'opacity-0'} ${onDark ? 'bg-ink/75' : 'bg-paper/85'} backdrop-blur-xl`} aria-hidden="true" />
         <div className={`container-x flex h-[var(--header-h)] items-center justify-between gap-6 ${onDark ? 'text-white' : 'text-ink'}`}>
-          <Link href="/" className="relative z-10 py-2" aria-label={`${CHURCH.name} — home`}>
+          <Link href="/" className="relative z-10 py-2" aria-label={`${CHURCH.name}, home`}>
             <Logo tone={onDark ? 'light' : 'dark'} />
           </Link>
 
@@ -99,7 +99,7 @@ export function Header() {
             ))}
           </ul>
           <div className={`mt-auto grid gap-4 pt-10 transition-opacity delay-500 duration-500 ${menu ? 'opacity-100' : 'opacity-0'}`}>
-            <ButtonLink href={liveHref} variant="signal" className="w-full justify-start">{liveStatus?.live ? 'Live now — watch the service' : 'Watch the service live'}</ButtonLink>
+            <ButtonLink href={liveHref} variant="signal" className="w-full justify-start">{liveStatus?.live ? 'Live now: watch the service' : 'Watch the service live'}</ButtonLink>
             <div className="grid gap-1 text-sm text-mist">
               {CHURCH.phones.map((p) => <a key={p} href={tel(p)} className="num py-1 text-white">{p}</a>)}
               <a href={`mailto:${CHURCH.email}`} className="py-1 text-white">{CHURCH.email}</a>

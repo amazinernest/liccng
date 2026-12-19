@@ -11,7 +11,7 @@ export function LiveNow() {
       <div className="container-x">
         <div className="flex flex-wrap items-center gap-3">
           <span className="relative flex h-3 w-3" aria-hidden="true"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-red-500" /></span>
-          <h2 id="live-title" className="text-h3 text-white">Live now{live.title ? ` — ${live.title}` : live.service ? ` — ${live.service}` : ''}</h2>
+          <h2 id="live-title" className="text-h3 text-white">Live now{live.title ? `: ${live.title}` : live.service ? `: ${live.service}` : ''}</h2>
         </div>
         {live.videoId ? (
           <div className="relative mt-6 aspect-video overflow-hidden rounded-sm bg-black">

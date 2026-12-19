@@ -41,7 +41,7 @@ export async function getVideos(limit = 15): Promise<Video[]> {
     return videos.slice(0, limit);
   } catch (err) {
     console.error('[youtube] feed failed', err);
-    return [{ id: LATEST_MESSAGE.youtubeId, title: `${LATEST_MESSAGE.title} — ${LATEST_MESSAGE.speaker}`, published: LATEST_MESSAGE.date, description: '' }];
+    return [{ id: LATEST_MESSAGE.youtubeId, title: `${LATEST_MESSAGE.title} (${LATEST_MESSAGE.speaker})`, published: LATEST_MESSAGE.date, description: '' }];
   }
 }
 

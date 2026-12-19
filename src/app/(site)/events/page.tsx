@@ -17,7 +17,7 @@ function EventRow({ e, past }: { e: ChurchEvent; past?: boolean }) {
       <div>
         <h3 className="text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight tracking-[-0.03em]">{e.title}</h3>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate">
-          <span className="flex items-center gap-1.5"><CalendarDays size={15} aria-hidden="true" />{fmtDate(e.start)}{e.end ? ` – ${fmtDate(e.end)}` : ''}</span>
+          <span className="flex items-center gap-1.5"><CalendarDays size={15} aria-hidden="true" />{fmtDate(e.start)}{e.end ? ` to ${fmtDate(e.end)}` : ''}</span>
           <span className="flex items-center gap-1.5"><Clock size={15} aria-hidden="true" />{e.time}</span>
           <span className="flex items-center gap-1.5"><MapPin size={15} aria-hidden="true" />{CHURCH.venue}</span>
         </p>
@@ -32,7 +32,7 @@ export default function EventsPage() {
   const past = EVENTS.filter((e) => eventStatus(e) === 'past').sort((a, b) => b.start.localeCompare(a.start));
   return (
     <>
-      <PageHero tag="Events" crumbs={[{ name: 'Events', path: '/events' }]} title={<>Gather with us <span className="serif-accent text-emerald">this season.</span></>} intro={<p>Conferences, prayer gatherings and special services at {CHURCH.venue}.</p>} />
+      <PageHero tag="Events" crumbs={[{ name: 'Events', path: '/events' }]} title={<>Church <span className="serif-accent text-emerald">events.</span></>} intro={<p>Conferences, prayer gatherings and special services at {CHURCH.venue}.</p>} />
       <section className="bg-paper pb-[clamp(4rem,8vw,7rem)]" data-header-theme="light">
         <div className="container-x">
           <h2 className="kicker">Upcoming</h2>
@@ -41,8 +41,8 @@ export default function EventsPage() {
           ) : (
             <div className="mt-4 flex flex-col gap-6 rounded-sm bg-card p-8 ring-1 ring-rule md:flex-row md:items-center md:justify-between md:p-10" data-reveal>
               <div>
-                <h3 className="text-h3">New dates are on the way.</h3>
-                <p className="mt-2 max-w-xl text-slate">Our next special events will be announced soon. Weekly services continue every week — follow LICC on Instagram or Telegram for announcements.</p>
+                <h3 className="text-h3">New events will be announced soon.</h3>
+                <p className="mt-2 max-w-xl text-slate">Our weekly services hold as usual. Follow LICC on Instagram or Telegram to hear about the next programme.</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href="https://www.instagram.com/liccng/" variant="ink">Follow on Instagram</ButtonLink>

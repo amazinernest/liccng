@@ -17,7 +17,7 @@ export default function AboutPage() {
         tag="Who we are"
         crumbs={[{ name: 'About', path: '/about' }]}
         title={<>A family where <span className="serif-accent text-emerald">grace lifts.</span></>}
-        intro={<p>{CHURCH.name} is a family of believers pursuing God’s presence, growing in truth, and living with purpose — gathered at {CHURCH.venue}, Samonda, Ibadan.</p>}
+        intro={<p>{CHURCH.name} is a family of believers pursuing God’s presence, growing in truth, and living with purpose. We gather at {CHURCH.venue}, Samonda, Ibadan.</p>}
       />
       <section aria-hidden="true" className="bg-paper">
         <div className="container-x">
@@ -87,7 +87,7 @@ export default function AboutPage() {
           </div>
           <div>
             <span className="tag tag-dark tag-dot" data-reveal>When we gather</span>
-            <h2 id="gather-title" className="mt-5 text-h2 text-white" data-split>Online and onsite, every week.</h2>
+            <h2 id="gather-title" className="mt-5 text-h2 text-white" data-split>Join us online or in person.</h2>
             <ul className="mt-10 border-t border-white/12">
               {SERVICES.map((s) => (
                 <li key={s.name} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/12 py-4" data-reveal>

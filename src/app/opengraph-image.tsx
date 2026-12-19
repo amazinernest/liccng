@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { CHURCH, IMG } from '@/lib/content';
 
-export const alt = 'Lighthouse International Christian Centre — Where grace lifts';
+export const alt = 'Lighthouse International Christian Centre | Where grace lifts';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const revalidate = 86400;

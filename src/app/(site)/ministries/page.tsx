@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function MinistriesPage() {
   return (
     <>
-      <PageHero tag="Get involved" crumbs={[{ name: 'Ministries', path: '/ministries' }]} title={<>Find your place <span className="serif-accent text-emerald">to serve.</span></>} intro={<p>Our ministries and departments are where the LICC family grows together and serves one another.</p>} />
+      <PageHero tag="Get involved" crumbs={[{ name: 'Ministries', path: '/ministries' }]} title={<>Find your place <span className="serif-accent text-emerald">to serve.</span></>} intro={<p>Join a ministry or department and serve alongside the LICC family.</p>} />
 
       <section className="bg-paper pb-[clamp(4rem,8vw,7rem)]" aria-labelledby="ministries-title" data-header-theme="light">
         <div className="container-x">
@@ -40,8 +40,8 @@ export default function MinistriesPage() {
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <span className="tag tag-dark tag-dot" data-reveal>Departments</span>
-            <h2 id="dept-title" className="mt-5 text-h2 text-white" data-split>Sixteen ways to serve the house.</h2>
-            <p className="mt-6 max-w-md text-mist" data-reveal>From welcoming guests at the door to media, sound and IT — there is a department for your gifts.</p>
+            <h2 id="dept-title" className="mt-5 text-h2 text-white" data-split>Our departments.</h2>
+            <p className="mt-6 max-w-md text-mist" data-reveal>From ushering to media, sound and IT, there is a department where your gifts are needed.</p>
             <div className="media-frame mt-10 aspect-[4/3]" data-mask-reveal>
               <Image src={IMG.worshipTeam} alt="Members of the worship team singing" fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover" />
             </div>

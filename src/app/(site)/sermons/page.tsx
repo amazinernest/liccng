@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { icon: MonitorPlay, t: 'YouTube channel', d: 'Every message and live service, all in one place. Subscribe for new uploads.', href: CHURCH.youtube.url, cta: 'youtube.com/@liccng' },
+  { icon: MonitorPlay, t: 'YouTube channel', d: 'Watch our messages and live services. Subscribe to get new uploads.', href: CHURCH.youtube.url, cta: 'youtube.com/@liccng' },
   { icon: Radio, t: 'Watch live', d: 'Join Sunday and midweek services as they happen.', href: CHURCH.live, cta: 'Live on YouTube' },
   { icon: Send, t: 'Sermons on Telegram', d: 'Listen back to past messages in the LICC sermons channel.', href: CHURCH.telegramSermons, cta: 't.me/liccsermons' },
   { icon: Smartphone, t: 'LICC mobile app', d: 'Take the church with you on Android.', href: CHURCH.app, cta: 'Google Play' },
@@ -30,7 +30,7 @@ export default async function SermonsPage() {
   const [latest] = videos;
   return (
     <>
-      <PageHero dark tag="Sermons" crumbs={[{ name: 'Sermons', path: '/sermons' }]} title={<>The Word, <span className="serif-accent text-signal">wherever you are.</span></>} intro={<p>New messages appear here automatically as soon as they are posted on our YouTube channel.</p>} />
+      <PageHero dark tag="Sermons" crumbs={[{ name: 'Sermons', path: '/sermons' }]} title={<>The Word, <span className="serif-accent text-signal">wherever you are.</span></>} intro={<p>Watch the latest messages from LICC. New sermons show up here once they are on our YouTube channel.</p>} />
       <LiveNow />
       <section className="on-dark bg-ink pb-[clamp(5rem,11vw,10rem)]" data-header-theme="dark">
         <div className="container-x grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">

@@ -32,7 +32,7 @@ export function GiveCard({ kind, title, bank, accountName, accountNumber, ussd }
       </dl>
       <div className="mt-8 border-t border-rule pt-6">
         <p className="kicker">GTBank USSD quick code{ussd.length > 1 ? 's' : ''}</p>
-        <label htmlFor={id} className="field-label mt-4">Amount (₦) — fills in the code for you</label>
+        <label htmlFor={id} className="field-label mt-4">Amount in naira (₦)</label>
         <input id={id} inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="e.g. 5000" className="field num max-w-[14rem]" />
         <ul className="mt-4 grid gap-2">
           {ussd.map((u) => {

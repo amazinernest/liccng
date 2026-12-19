@@ -12,8 +12,8 @@ export default function GivePage() {
       <PageHero
         tag="Give"
         crumbs={[{ name: 'Give', path: '/give' }]}
-        title={<>Your generosity <span className="serif-accent text-emerald">fuels the mission.</span></>}
-        intro={<p>Giving your tithes and offerings is quick, easy, and secure — by bank transfer or GTBank USSD code.</p>}
+        title={<>God loves a <span className="serif-accent text-emerald">cheerful giver.</span></>}
+        intro={<p>You can give your tithes and offerings by bank transfer or with a GTBank USSD code.</p>}
       />
       <section className="bg-paper pb-[clamp(4rem,8vw,7rem)]" data-header-theme="light">
         <div className="container-x grid gap-4 lg:grid-cols-2">

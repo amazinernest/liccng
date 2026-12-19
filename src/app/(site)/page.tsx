@@ -12,7 +12,7 @@ import { CHURCH, EVENTS, IMG, MINISTRIES, PASTORS, SERVICES, eventStatus, fmtDat
 
 
 export const metadata: Metadata = {
-  title: { absolute: `${CHURCH.name} (LICC) — Where grace lifts` },
+  title: { absolute: `${CHURCH.name} (LICC) | Where grace lifts` },
   alternates: { canonical: '/' },
 };
 
@@ -27,7 +27,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <Marquee items={['Where grace lifts', CHURCH.motto, 'Welcome home', 'Pursuing God’s presence', 'Growing in truth', 'Living with purpose']} />
+      <Marquee items={['Where grace lifts', CHURCH.motto, 'Welcome home', 'Worship. Serve. Connect.', 'It could only have been God']} />
 
       {/* Who we are */}
       <section className="section-y bg-paper" aria-labelledby="intro-title" data-header-theme="light">
@@ -63,13 +63,13 @@ export default async function HomePage() {
         ]}
       />
 
-      {/* Weekly rhythm — sticky stacked cards */}
+      {/* Weekly services: sticky stacked cards */}
       <section className="section-y bg-paper pt-0" aria-labelledby="rhythm-title" data-header-theme="light">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:h-fit">
             <span className="tag tag-dot tag-light-dot" data-reveal>Weekly services</span>
-            <h2 id="rhythm-title" className="mt-5 text-h2" data-split>A rhythm of worship, Word and prayer.</h2>
-            <p className="mt-6 max-w-md text-slate" data-reveal>Every gathering is open to you — in person at {CHURCH.venue}, or online.</p>
+            <h2 id="rhythm-title" className="mt-5 text-h2" data-split>Worship with us every week.</h2>
+            <p className="mt-6 max-w-md text-slate" data-reveal>You are welcome at every service, in person at {CHURCH.venue} or online.</p>
             <div className="media-frame mt-10 hidden aspect-[16/11] lg:block" data-mask-reveal>
               <Image src={IMG.worship} alt="A worshipper with hands raised during a service" fill sizes="40vw" className="object-cover" />
             </div>
@@ -115,7 +115,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <span className="tag tag-dot tag-light-dot" data-reveal>Ministries</span>
-              <h2 id="min-title" className="mt-5 max-w-[18ch] text-h2" data-split>A place for every season of life.</h2>
+              <h2 id="min-title" className="mt-5 max-w-[18ch] text-h2" data-split>Find a ministry for you.</h2>
             </div>
             <div data-reveal><ButtonLink href="/ministries" variant="light">Ministries & departments</ButtonLink></div>
           </div>
@@ -149,7 +149,7 @@ export default async function HomePage() {
           <div className="min-w-0">
             <span className="tag tag-dot tag-light-dot" data-reveal>Our pastors</span>
             <h2 id="lead-title" className="mt-6 text-statement" data-split>
-              Shepherded by a team that serves with <span className="serif-accent text-emerald">love and grace.</span>
+              Pastors who <span className="serif-accent text-emerald">care for you.</span>
             </h2>
             <p className="mt-8 max-w-lg text-slate" data-reveal>
               LICC is led by {lead.name}, Lead Pastor, together with a pastoral team of {PASTORS.length - 1} pastors.
@@ -172,7 +172,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <span className="tag tag-dot tag-light-dot" data-reveal>{upcoming.length ? 'Upcoming events' : 'Recent events'}</span>
-              <h2 id="events-title" className="mt-5 max-w-[18ch] text-h2" data-split>{upcoming.length ? 'Mark your calendar.' : 'Moments from this year.'}</h2>
+              <h2 id="events-title" className="mt-5 max-w-[18ch] text-h2" data-split>{upcoming.length ? 'Mark your calendar.' : 'Events from this year.'}</h2>
             </div>
             <div data-reveal><ButtonLink href="/events" variant="light">All events</ButtonLink></div>
           </div>
@@ -183,7 +183,7 @@ export default async function HomePage() {
                   <div className="media-frame aspect-[16/10]">
                     <Image src={e.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
                   </div>
-                  <p className="mt-5 flex items-center gap-2 text-sm text-slate"><CalendarDays size={15} aria-hidden="true" />{fmtDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' })}{e.end ? ` – ${fmtDate(e.end, { day: 'numeric', month: 'short' })}` : ''} · {e.time}</p>
+                  <p className="mt-5 flex items-center gap-2 text-sm text-slate"><CalendarDays size={15} aria-hidden="true" />{fmtDate(e.start, { day: 'numeric', month: 'short', year: 'numeric' })}{e.end ? ` to ${fmtDate(e.end, { day: 'numeric', month: 'short' })}` : ''} · {e.time}</p>
                   <h3 className="mt-2 text-[1.45rem] leading-tight tracking-[-0.03em]">{e.title}</h3>
                 </Link>
               </li>
@@ -212,7 +212,7 @@ export default async function HomePage() {
             <div>
               <Smartphone aria-hidden="true" />
               <h2 className="mt-6 text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.05] tracking-[-0.04em]">Take LICC with you.</h2>
-              <p className="mt-4 max-w-md text-white/80">Stay connected to LICC wherever you are with the LICC mobile app.</p>
+              <p className="mt-4 max-w-md text-white/80">Download the LICC mobile app to stay connected to church life.</p>
             </div>
             <ButtonLink href={CHURCH.app} variant="light" className="w-fit">Get it on Google Play</ButtonLink>
           </div>

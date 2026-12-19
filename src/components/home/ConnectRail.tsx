@@ -21,7 +21,7 @@ export function ConnectRail({ cards }: { cards: ConnectCard[] }) {
       <div className="container-x flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="tag tag-dot tag-light-dot" data-reveal>United in faith</span>
-          <h2 id="connect-title" className="mt-5 max-w-[16ch] text-h2" data-split>Ways to belong, grow and serve.</h2>
+          <h2 id="connect-title" className="mt-5 max-w-[16ch] text-h2" data-split>Find your place at LICC.</h2>
         </div>
         <div className="flex gap-2" data-reveal>
           <button type="button" onClick={() => go(-1)} className="grid h-12 w-12 place-items-center rounded-sm bg-ink text-white transition-colors hover:bg-navy-3" aria-label="Previous"><ArrowLeft size={18} /></button>

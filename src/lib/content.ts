@@ -12,9 +12,9 @@ export const CHURCH = {
   statement: 'A family of believers pursuing God’s presence, growing in truth, and living with purpose.',
   url: (process.env.SITE_URL ?? 'https://liccng.org').replace(/\/$/, ''),
   venue: 'Light Cathedral',
-  address: 'By Old Airport Bus-Stop, U.I. Road, Samonda, Ibadan',
+  address: 'By Old Airport Bus Stop, U.I. Road, Samonda, Ibadan',
   mapsHref: 'https://www.google.com/maps/search/?api=1&query=Light+Cathedral+Old+Airport+Bus+Stop+UI+Road+Samonda+Ibadan',
-  mapsEmbed: 'https://maps.google.com/maps?q=Light%20Cathedral%2C%20Old%20Airport%20Bus-Stop%2C%20U.I%20Road%2C%20Samonda%2C%20Ibadan&t=m&z=15&output=embed',
+  mapsEmbed: 'https://maps.google.com/maps?q=Light%20Cathedral%2C%20Old%20Airport%20Bus%20Stop%2C%20U.I%20Road%2C%20Samonda%2C%20Ibadan&t=m&z=15&output=embed',
   email: 'info@liccng.org',
   phones: ['0906 999 4955', '0803 492 9739'],
   givingPhone: '0906 468 3242',
@@ -79,7 +79,7 @@ export type ChurchEvent = { slug: string; title: string; start: string; end?: st
 export const EVENTS: ChurchEvent[] = [
   { slug: 'youth-prayer-charge-2026', title: 'Youth Prayer Charge', start: '2026-05-22', time: '10:00 PM', image: IMG.worshipTeam },
   { slug: 'wings-of-grace-2026', title: 'Wings of Grace Conference', start: '2026-06-23', time: '5:30 PM', image: IMG.wingsFlyer },
-  { slug: 'mid-year-fasting-2026', title: 'Mid-Year Fasting & Prayer', start: '2026-07-01', time: '5:30 PM', image: IMG.worship },
+  { slug: 'mid-year-fasting-2026', title: 'Mid Year Fasting & Prayer', start: '2026-07-01', time: '5:30 PM', image: IMG.worship },
   { slug: '10-days-at-shiloh-2026', title: '10 Days @ Shiloh', start: '2026-08-28', end: '2026-09-06', time: '5:30 PM', image: IMG.shilohFlyer },
 ];
 
@@ -152,7 +152,7 @@ export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: '
 /** From the church's former About Us page (wording kept; two typos corrected). */
 export const MISSION =
   'To be an evangelistic caring family, committed to every member’s total fulfilment through teaching and creating an atmosphere of worship and ministry in partnership with the Holy Spirit.';
-export const VISION = 'To raise end-time models of integrity, power and purpose.';
+export const VISION = 'To raise end time models of integrity, power and purpose.';
 export const ETHICS = [
   { t: 'Spirituality', d: 'We believe the spiritual gives meaning to the terrestrial.' },
   { t: 'Punctuality', d: 'We respect and value time.' },
@@ -165,7 +165,7 @@ export const ETHICS = [
 ];
 export const HISTORY = [
   'On the 11th of November, 1986, troublesome Oluyemi, known by friends as “Olu Ijogbon” and later “Agbako”, had an encounter with God that changed his course and direction in life. The dramatic encounter was a major turning point as the former street fighter became a street preacher.',
-  'From that moment, God’s hand upon his life became evident as he was used of God in diverse ways and capacities — from his tertiary education, where he was President of the Evangelical Christian Union (ECU), through to serving as President of the Nigerian Christian Corpers’ Fellowship (NCCF), Borno State Chapter (1993/94).',
+  'From that moment, God’s hand upon his life became evident as he was used of God in diverse ways and capacities. In his tertiary institution he was President of the Evangelical Christian Union (ECU), and he later served as President of the Nigerian Christian Corpers’ Fellowship (NCCF), Borno State Chapter (1993/94).',
   'Rev’d ‘Yemi Graceman Aduloju was ordained into the pastoral ministry of our Lord Jesus Christ in 1995 by the Presiding Pastor of Livingspring Chapel International, Pastor Femi Emmanuel, where he served as a pastor for about 11 years. Burning with a greater passion for service, like a steward who must give account of his stewardship, and with a mandate to show the power of God to this and the coming generation, and to raise models of integrity and power, he consulted and requested a release from his pastorate under the Chapel.',
-  'He was released on Sunday, 9th April 2006 — exactly 11 years after his commissioning on 9th April 1995. On Sunday, 16th April 2006, Lighthouse International Christian Centre was born.',
+  'He was released on Sunday, 9th April 2006, exactly 11 years after his commissioning on 9th April 1995. On Sunday, 16th April 2006, Lighthouse International Christian Centre was born.',
 ];
