@@ -122,7 +122,7 @@ export default async function HomePage() {
           <ul className="mt-14 grid gap-4 md:grid-cols-3">
             {MINISTRIES.map((m, i) => (
               <li key={m.slug} data-reveal>
-                <Link href={`/ministries#${m.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-ink text-white" data-cursor="View">
+                <Link href={`/ministries/${m.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-sm bg-ink text-white" data-cursor="View">
                   <Image src={m.image} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]" />
                   <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(21,17,12,0.85),rgba(21,17,12,0.05)_60%)]" />
                   <span className="num absolute left-5 top-5 text-sm text-signal">0{i + 1}</span>

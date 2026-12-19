@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/site/PageHero';
 import { ButtonLink } from '@/components/ui/Button';
 import { CHURCH, DEPARTMENTS, IMG, MINISTRIES } from '@/lib/content';
+import { MINISTRY_CONTENT } from '@/lib/ministries';
 
 export const metadata: Metadata = {
   title: 'Ministries & departments',
@@ -28,7 +29,8 @@ export default function MinistriesPage() {
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <span className="num text-sm text-signal">Ministry 0{i + 1}</span>
                   <h3 className="mt-2 text-[1.8rem] leading-tight tracking-[-0.03em]">{m.name}</h3>
-                  <a href={`/contact?subject=${encodeURIComponent(m.name)}`} className="link-u mt-3 inline-block py-1 text-sm text-white/85">Ask about joining →</a>
+                  <p className="mt-2 text-sm text-white/80">{MINISTRY_CONTENT[m.slug]?.summary}</p>
+                  <a href={`/ministries/${m.slug}`} className="link-u mt-3 inline-block py-1 text-sm text-white">Read more →</a>
                 </div>
               </article>
             ))}

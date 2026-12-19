@@ -47,7 +47,7 @@ export function Footer() {
           <nav aria-labelledby="f-min">
             <p id="f-min" className="kicker !text-mist">Ministries & media</p>
             <ul className="mt-4 grid gap-1 text-[0.95rem]">
-              {MINISTRIES.map((m) => <li key={m.slug}><Link className="link-u inline-block py-1 text-white/90 hover:text-white" href={`/ministries#${m.slug}`}>{m.name}</Link></li>)}
+              {MINISTRIES.map((m) => <li key={m.slug}><Link className="link-u inline-block py-1 text-white/90 hover:text-white" href={`/ministries/${m.slug}`}>{m.name}</Link></li>)}
               <li><Link className="link-u inline-block py-1 text-white/90 hover:text-white" href="/sermons">Sermons</Link></li>
               <li><a className="link-u inline-block py-1 text-white/90 hover:text-white" href={CHURCH.app} target="_blank" rel="noopener noreferrer">LICC mobile app</a></li>
               <li><a className="link-u inline-block py-1 text-white/90 hover:text-white" href={CHURCH.lighthouse} target="_blank" rel="noopener noreferrer">LightHouse</a></li>
