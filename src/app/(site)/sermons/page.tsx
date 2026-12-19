@@ -4,7 +4,8 @@ import { ArrowUpRight, Radio, Send, Smartphone, MonitorPlay } from 'lucide-react
 import { PageHero } from '@/components/site/PageHero';
 import { YouTube } from '@/components/home/YouTube';
 import { LiveNow } from '@/components/live/LiveNow';
-import { getVideos } from '@/lib/youtube';
+import { getArchive } from '@/lib/youtube';
+import { SermonArchive } from '@/components/sermons/SermonArchive';
 import { CHURCH, IMG, fmtDate } from '@/lib/content';
 
 export const revalidate = 900;
@@ -25,8 +26,8 @@ const channels = [
 const day = (iso: string) => (iso ? fmtDate(iso.slice(0, 10)) : '');
 
 export default async function SermonsPage() {
-  const videos = await getVideos(13);
-  const [latest, ...rest] = videos;
+  const videos = await getArchive();
+  const [latest] = videos;
   return (
     <>
       <PageHero dark tag="Sermons" crumbs={[{ name: 'Sermons', path: '/sermons' }]} title={<>The Word, <span className="serif-accent text-signal">wherever you are.</span></>} intro={<p>New messages appear here automatically as soon as they are posted on our YouTube channel.</p>} />
@@ -42,25 +43,16 @@ export default async function SermonsPage() {
           </div>
         </div>
       </section>
-      {rest.length > 0 && (
-        <section className="section-y bg-paper" aria-labelledby="recent-title" data-header-theme="light">
-          <div className="container-x">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 id="recent-title" className="text-h2" data-split>Recent messages.</h2>
-              <a href={`${CHURCH.youtube.url}/videos`} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 text-sm font-medium">All videos on YouTube <ArrowUpRight size={15} aria-hidden="true" /></a>
-            </div>
-            <ul className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((v) => (
-                <li key={v.id} data-reveal>
-                  <YouTube id={v.id} title={v.title} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" />
-                  <h3 className="mt-4 text-[1.08rem] font-medium leading-snug">{v.title}</h3>
-                  {v.published && <p className="num mt-1.5 text-sm text-slate">{day(v.published)}</p>}
-                </li>
-              ))}
-            </ul>
+      <section className="section-y bg-paper" aria-labelledby="recent-title" data-header-theme="light">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="recent-title" className="text-h2" data-split>Sermon library.</h2>
+            <a href={`${CHURCH.youtube.url}/videos`} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 text-sm font-medium">All videos on YouTube <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
-        </section>
-      )}
+          <p className="mt-4 max-w-[60ch] text-slate">Browse messages by year and month.</p>
+          <div className="mt-10"><SermonArchive videos={videos.map(({ id, title, published }) => ({ id, title, published }))} /></div>
+        </div>
+      </section>
       <section className="section-y bg-paper-2" aria-labelledby="ch-title" data-header-theme="light">
         <div className="container-x">
           <h2 id="ch-title" className="text-h2" data-split>More ways to listen.</h2>

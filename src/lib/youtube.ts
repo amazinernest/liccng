@@ -50,6 +50,41 @@ const UA = { 'accept-language': 'en-US,en;q=0.9', 'user-agent': 'Mozilla/5.0 (Wi
 /** YouTube marks a stream that is broadcasting right now with "isLive":true in the page's video details. */
 const isLivePage = (html: string) => /"isLive":true|"isLiveNow":true/.test(html);
 
+/**
+ * The full archive of uploaded sermons (newest first) for the year/month filter on the Sermons page.
+ * With a YouTube Data API key in the YOUTUBE_API_KEY environment variable it reads the channel's whole
+ * uploads list (livestreams and Shorts excluded); without one it falls back to the latest uploads feed.
+ */
+export async function getArchive(): Promise<Video[]> {
+  const key = process.env.YOUTUBE_API_KEY;
+  if (key) {
+    try {
+      const all: Video[] = [];
+      let pageToken = '';
+      for (let page = 0; page < 40; page++) {
+        const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails,status&maxResults=50&playlistId=${UPLOADS}&key=${key}${pageToken ? `&pageToken=${pageToken}` : ''}`;
+        const res = await fetch(url, { next: { revalidate: 3600 } });
+        if (!res.ok) throw new Error(`YouTube API ${res.status}`);
+        const data = (await res.json()) as {
+          nextPageToken?: string;
+          items?: { snippet?: { title?: string; description?: string; publishedAt?: string }; contentDetails?: { videoId?: string; videoPublishedAt?: string }; status?: { privacyStatus?: string } }[];
+        };
+        for (const it of data.items ?? []) {
+          const id = it.contentDetails?.videoId;
+          if (!id || (it.status?.privacyStatus && it.status.privacyStatus !== 'public')) continue;
+          all.push({ id, title: it.snippet?.title ?? 'Sermon', published: it.contentDetails?.videoPublishedAt ?? it.snippet?.publishedAt ?? '', description: it.snippet?.description ?? '' });
+        }
+        if (!data.nextPageToken) break;
+        pageToken = data.nextPageToken;
+      }
+      if (all.length) return all.sort((a, b) => b.published.localeCompare(a.published));
+    } catch (err) {
+      console.error('[youtube] archive via API failed, using feed', err);
+    }
+  }
+  return getVideos(50);
+}
+
 export type LiveStatus = { live: boolean; source: 'youtube' | 'schedule' | 'none'; videoId?: string; title?: string; service?: string; href: string };
 
 /** Is a service time happening right now in Ibadan (Africa/Lagos, UTC+1)? Each service window is ~2.5 hours. */

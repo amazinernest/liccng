@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: { default: `${CHURCH.name} (LICC) — Where grace lifts`, template: `%s · LICC` },
   description: `${CHURCH.statement} Join us at ${CHURCH.venue}, Samonda, Ibadan — Sundays at 7:30 AM and 8:30 AM, online and onsite.`,
   applicationName: 'LICC',
-  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.png', type: 'image/png' }], apple: '/apple-touch-icon.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon.png', type: 'image/png' }], apple: '/apple-touch-icon.png' },
   openGraph: { type: 'website', siteName: CHURCH.name, locale: 'en_NG' },
   twitter: { card: 'summary_large_image', site: '@liccng' },
   formatDetection: { telephone: false },
