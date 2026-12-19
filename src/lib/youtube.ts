@@ -1,0 +1,82 @@
+import { CHURCH, LATEST_MESSAGE, SERVICES } from './content';
+
+export type Video = { id: string; title: string; published: string; description: string };
+
+const CH = CHURCH.youtube.channelId;
+
+function decode(s: string) {
+  return s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+
+/**
+ * Latest uploads from the church's YouTube channel via its public RSS feed (no API key needed).
+ * Refreshed every 15 minutes, so a new sermon appears on the site shortly after it is uploaded.
+ * Shorts are skipped. Falls back to LATEST_MESSAGE if YouTube can't be reached.
+ */
+export async function getVideos(limit = 15): Promise<Video[]> {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CH}`, { next: { revalidate: 900 } });
+    if (!res.ok) throw new Error(`feed ${res.status}`);
+    const xml = await res.text();
+    const videos: Video[] = [];
+    for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+      const e = m[1];
+      const id = e.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1];
+      const link = e.match(/<link[^>]*href="([^"]+)"/)?.[1] ?? '';
+      if (!id || link.includes('/shorts/')) continue;
+      videos.push({
+        id,
+        title: decode(e.match(/<title>([^<]*)<\/title>/)?.[1] ?? 'Sermon'),
+        published: e.match(/<published>([^<]+)<\/published>/)?.[1] ?? '',
+        description: decode(e.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1] ?? '').trim(),
+      });
+    }
+    if (!videos.length) throw new Error('empty feed');
+    return videos.slice(0, limit);
+  } catch (err) {
+    console.error('[youtube] feed failed', err);
+    return [{ id: LATEST_MESSAGE.youtubeId, title: `${LATEST_MESSAGE.title} — ${LATEST_MESSAGE.speaker}`, published: LATEST_MESSAGE.date, description: '' }];
+  }
+}
+
+export type LiveStatus = { live: boolean; source: 'youtube' | 'schedule' | 'none'; videoId?: string; title?: string; service?: string; href: string };
+
+/** Is a service time happening right now in Ibadan (Africa/Lagos, UTC+1)? Each service window is ~2.5 hours. */
+export function serviceNow(now = new Date()): string | undefined {
+  const lagos = new Date(now.getTime() + 60 * 60 * 1000); // UTC+1, no daylight saving
+  const day = lagos.getUTCDay();
+  const mins = lagos.getUTCHours() * 60 + lagos.getUTCMinutes();
+  const lastDayOfMonth = new Date(Date.UTC(lagos.getUTCFullYear(), lagos.getUTCMonth() + 1, 0)).getUTCDate() === lagos.getUTCDate();
+  const windows: { name: string; on: boolean; start: number; end: number }[] = [
+    { name: SERVICES[0]?.name ?? 'Sunday service', on: day === 0, start: 7 * 60 + 15, end: 12 * 60 },
+    { name: 'Ezra Project', on: day === 2, start: 17 * 60 + 15, end: 20 * 60 },
+    { name: 'Moriah Prayer', on: day === 3, start: 11 * 60 + 45, end: 14 * 60 },
+    { name: 'Covenant Renewal', on: lastDayOfMonth, start: 17 * 60 + 15, end: 20 * 60 + 30 },
+  ];
+  const w = windows.find((x) => x.on && mins >= x.start && mins < x.end);
+  return w?.name === SERVICES[0]?.name ? 'Sunday service' : w?.name;
+}
+
+/**
+ * Live status: first asks YouTube whether the channel is streaming right now; if YouTube can't
+ * tell us, falls back to the service timetable so the "Live now" link still shows during services.
+ */
+export async function getLiveStatus(): Promise<LiveStatus> {
+  const service = serviceNow();
+  try {
+    const res = await fetch(`https://www.youtube.com/channel/${CH}/live`, {
+      next: { revalidate: 60 },
+      headers: { 'accept-language': 'en-US,en;q=0.9', 'user-agent': 'Mozilla/5.0 (compatible; LICC-website/1.0)' },
+    });
+    const html = await res.text();
+    const videoId = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/)?.[1];
+    if (videoId && /"isLiveNow":\s*true/.test(html)) {
+      const title = decode(html.match(/<meta name="title" content="([^"]*)"/)?.[1] ?? 'Live service');
+      return { live: true, source: 'youtube', videoId, title, service, href: `https://www.youtube.com/watch?v=${videoId}` };
+    }
+  } catch (err) {
+    console.error('[youtube] live check failed', err);
+  }
+  if (service) return { live: true, source: 'schedule', service, href: CHURCH.live };
+  return { live: false, source: 'none', href: CHURCH.live };
+}

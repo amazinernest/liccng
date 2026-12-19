@@ -1,3 +1,4 @@
+import { LiveBanner } from '@/components/live/LiveBanner';
 import { Suspense } from 'react';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { Cursor } from '@/components/motion/Cursor';
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
+      <LiveBanner />
       <JsonLd data={churchLd()} />
     </MotionProvider>
   );

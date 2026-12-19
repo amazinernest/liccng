@@ -23,7 +23,9 @@ export const CHURCH = {
   telegramSermons: 'https://t.me/liccsermons',
   app: 'https://play.google.com/store/apps/details?id=licc.mobile.app',
   lighthouse: 'http://liccng.com/',
+  youtube: { channelId: 'UC2nwIkhtaaSfz01LTQ_F5yA', handle: '@liccng', url: 'https://www.youtube.com/@liccng' },
   socials: [
+    { label: 'YouTube', href: 'https://www.youtube.com/@liccng' },
     { label: 'Instagram', href: 'https://www.instagram.com/liccng/' },
     { label: 'Facebook', href: 'https://www.facebook.com/liccng1' },
     { label: 'X', href: 'https://x.com/liccng' },
@@ -81,6 +83,7 @@ export const EVENTS: ChurchEvent[] = [
   { slug: '10-days-at-shiloh-2026', title: '10 Days @ Shiloh', start: '2026-08-28', end: '2026-09-06', time: '5:30 PM', image: IMG.shilohFlyer },
 ];
 
+/** Fallback only: shown if YouTube can't be reached. Sermons normally load automatically from the YouTube channel. */
 export const LATEST_MESSAGE = {
   title: 'Biblical Ways of Prospering',
   speaker: 'Bro. David Oladipo',

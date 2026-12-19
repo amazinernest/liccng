@@ -6,17 +6,20 @@ import { Hero } from '@/components/home/Hero';
 import { Marquee } from '@/components/home/Marquee';
 import { ConnectRail } from '@/components/home/ConnectRail';
 import { YouTube } from '@/components/home/YouTube';
+import { getVideos } from '@/lib/youtube';
 import { ButtonLink } from '@/components/ui/Button';
-import { CHURCH, EVENTS, IMG, LATEST_MESSAGE, MINISTRIES, PASTORS, SERVICES, eventStatus, fmtDate } from '@/lib/content';
+import { CHURCH, EVENTS, IMG, MINISTRIES, PASTORS, SERVICES, eventStatus, fmtDate } from '@/lib/content';
 
-export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: { absolute: `${CHURCH.name} (LICC) — Where grace lifts` },
   alternates: { canonical: '/' },
 };
 
-export default function HomePage() {
+export const revalidate = 900;
+
+export default async function HomePage() {
+  const [latest] = await getVideos(1);
   const upcoming = EVENTS.filter((e) => eventStatus(e) === 'upcoming');
   const highlights = (upcoming.length ? upcoming : [...EVENTS].reverse()).slice(0, 3);
   const lead = PASTORS[0];
@@ -94,15 +97,15 @@ export default function HomePage() {
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
           <div>
             <span className="tag tag-dark tag-dot" data-reveal>This week’s message</span>
-            <h2 id="msg-title" className="mt-5 text-h2 text-white" data-split>{LATEST_MESSAGE.title}</h2>
-            <p className="mt-5 text-lead text-mist" data-reveal>{LATEST_MESSAGE.speaker} · {fmtDate(LATEST_MESSAGE.date)}</p>
+            <h2 id="msg-title" className="mt-5 text-h2 text-white" data-split>{latest.title}</h2>
+            <p className="mt-5 text-lead text-mist" data-reveal>Latest from our YouTube channel · {fmtDate(latest.published.slice(0, 10))}</p>
             <p className="mt-6 max-w-md text-[#d9d0c0]" data-reveal>Catch the latest message and be encouraged, strengthened, and inspired.</p>
             <div className="mt-8 flex flex-wrap gap-3" data-reveal>
               <ButtonLink href="/sermons" variant="signal">More sermons</ButtonLink>
               <ButtonLink href={CHURCH.telegramSermons} variant="ghost-dark">Sermons on Telegram</ButtonLink>
             </div>
           </div>
-          <div data-reveal><YouTube id={LATEST_MESSAGE.youtubeId} title={`${LATEST_MESSAGE.title} — ${LATEST_MESSAGE.speaker}`} /></div>
+          <div data-reveal><YouTube id={latest.id} title={latest.title} /></div>
         </div>
       </section>
 
