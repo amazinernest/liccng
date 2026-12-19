@@ -47,6 +47,9 @@ export async function getVideos(limit = 15): Promise<Video[]> {
 
 const UA = { 'accept-language': 'en-US,en;q=0.9', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' };
 
+/** YouTube marks a stream that is broadcasting right now with "isLive":true in the page's video details. */
+const isLivePage = (html: string) => /"isLive":true|"isLiveNow":true/.test(html);
+
 export type LiveStatus = { live: boolean; source: 'youtube' | 'schedule' | 'none'; videoId?: string; title?: string; service?: string; href: string };
 
 /** Is a service time happening right now in Ibadan (Africa/Lagos, UTC+1)? Each service window is ~2.5 hours. */
@@ -77,8 +80,8 @@ export async function getLiveStatus(): Promise<LiveStatus> {
       headers: UA,
     });
     const html = await res.text();
-    const videoId = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/)?.[1];
-    if (videoId && /"isLiveNow":\s*true/.test(html)) {
+    const videoId = html.match(/"videoDetails":\{"videoId":"([\w-]{11})"/)?.[1];
+    if (videoId && isLivePage(html)) {
       const title = decode(html.match(/<meta name="title" content="([^"]*)"/)?.[1] ?? 'Live service');
       return { live: true, source: 'youtube', videoId, title, service, href: `https://www.youtube.com/watch?v=${videoId}` };
     }
@@ -88,7 +91,7 @@ export async function getLiveStatus(): Promise<LiveStatus> {
     const recent = parseFeed(await feed.text()).filter((v) => Date.now() - Date.parse(v.published) < 18 * 3600_000).slice(0, 3);
     for (const v of recent) {
       const page = await (await fetch(`https://www.youtube.com/watch?v=${v.id}`, { next: { revalidate: 60 }, headers: UA })).text();
-      if (/"isLiveNow":\s*true/.test(page)) return { live: true, source: 'youtube', videoId: v.id, title: v.title, service, href: `https://www.youtube.com/watch?v=${v.id}` };
+      if (isLivePage(page)) return { live: true, source: 'youtube', videoId: v.id, title: v.title, service, href: `https://www.youtube.com/watch?v=${v.id}` };
     }
   } catch (err) {
     console.error('[youtube] live check failed', err);
