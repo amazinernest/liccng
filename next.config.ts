@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
+  // Hostinger's build servers block local worker connections; run build helpers in worker threads instead.
+  experimental: { turbopackPluginRuntimeStrategy: 'workerThreads' },
   poweredByHeader: false,
   images: { remotePatterns: [{ protocol: 'https', hostname: 'liccng.org', pathname: '/wp-content/uploads/**' }, { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' }], formats: ['image/avif', 'image/webp'], deviceSizes: [380, 640, 828, 1080, 1280, 1600, 1920, 2560], minimumCacheTTL: 60 * 60 * 24 * 30 },
   async headers() {
