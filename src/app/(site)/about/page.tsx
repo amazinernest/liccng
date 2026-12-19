@@ -2,19 +2,13 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/site/PageHero';
 import { ButtonLink } from '@/components/ui/Button';
-import { CHURCH, IMG, PASTORS, SERVICES } from '@/lib/content';
+import { CHURCH, ETHICS, HISTORY, IMG, MISSION, PASTORS, SERVICES, VISION } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'About us',
   description: `${CHURCH.name} (LICC) is a family of believers in Samonda, Ibadan, pursuing God’s presence, growing in truth, and living with purpose.`,
   alternates: { canonical: '/about' },
 };
-
-const pillars = [
-  { t: 'Pursuing God’s presence', d: 'Worship and prayer sit at the heart of church life — from Sunday services to Moriah Prayer in the middle of the week.' },
-  { t: 'Growing in truth', d: 'The Word is taught every week, beginning each Sunday with the School of the Spirit before the Worship Service.' },
-  { t: 'Living with purpose', d: 'We serve one another and our city through our ministries and departments, raised in Christ and empowered to shine.' },
-];
 
 export default function AboutPage() {
   return (
@@ -35,20 +29,53 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y bg-paper" aria-labelledby="pillars-title" data-header-theme="light">
+      <section className="section-y bg-paper" aria-labelledby="mv-title" data-header-theme="light">
+        <div className="container-x">
+          <h2 id="mv-title" className="sr-only">Our mission and vision</h2>
+          <div className="grid gap-px overflow-hidden rounded-sm border border-rule bg-rule lg:grid-cols-2">
+            <div className="bg-card p-8 md:p-12" data-reveal>
+              <span className="tag tag-dot tag-light-dot">Our mission</span>
+              <p className="mt-8 text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.3] tracking-[-0.02em]">{MISSION}</p>
+            </div>
+            <div className="on-dark bg-emerald p-8 text-white md:p-12" data-reveal>
+              <span className="tag tag-dark tag-dot">Vision statement</span>
+              <p className="mt-8 text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.08] tracking-[-0.03em]">{VISION.replace(/\.$/, '')}<span className="serif-accent text-signal">.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-y bg-paper-2" aria-labelledby="ethics-title" data-header-theme="light">
         <div className="container-x grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-16">
-          <span className="tag tag-dot tag-light-dot h-fit" data-reveal>What shapes us</span>
+          <span className="tag tag-dot tag-light-dot h-fit" data-reveal>Our ethics</span>
           <div>
-            <h2 id="pillars-title" className="max-w-[20ch] text-h2" data-split>{CHURCH.motto}</h2>
-            <ol className="mt-14 grid gap-px overflow-hidden rounded-sm border border-rule bg-rule md:grid-cols-3">
-              {pillars.map((p, i) => (
-                <li key={p.t} className="flex flex-col bg-card p-7 md:p-9" data-reveal>
-                  <span className="num text-sm text-emerald">0{i + 1}</span>
-                  <h3 className="mt-10 text-[1.5rem] leading-tight tracking-[-0.03em]">{p.t}</h3>
-                  <p className="mt-3 text-slate">{p.d}</p>
+            <h2 id="ethics-title" className="max-w-[20ch] text-h2" data-split>The principles we live by.</h2>
+            <ol className="mt-14 grid gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2 xl:grid-cols-4">
+              {ETHICS.map((e, i) => (
+                <li key={e.t} className="flex flex-col bg-card p-7 md:p-8" data-reveal>
+                  <span className="num text-sm text-emerald">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="mt-8 text-[1.45rem] leading-tight tracking-[-0.03em]">{e.t}</h3>
+                  <p className="mt-2 text-slate">{e.d}</p>
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-y bg-paper" aria-labelledby="story-title" data-header-theme="light">
+        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:h-fit">
+            <span className="tag tag-dot tag-light-dot" data-reveal>Brief from history</span>
+            <h2 id="story-title" className="mt-5 text-h2" data-split>Our story.</h2>
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-rule pt-6" data-reveal>
+              <div><dt className="kicker">Encounter</dt><dd className="num mt-2 text-lg">11 Nov 1986</dd></div>
+              <div><dt className="kicker">LICC born</dt><dd className="num mt-2 text-lg">16 Apr 2006</dd></div>
+            </dl>
+          </div>
+          <div className="space-y-6 text-lead text-slate">
+            {HISTORY.map((para) => <p key={para.slice(0, 24)} data-reveal>{para}</p>)}
+            <p className="text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight tracking-[-0.02em] text-ink" data-reveal>And in these years of her existence, <span className="serif-accent text-emerald">it could only have been God!</span></p>
           </div>
         </div>
       </section>

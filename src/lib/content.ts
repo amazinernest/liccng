@@ -148,3 +148,24 @@ export function eventStatus(e: ChurchEvent, now = new Date()) {
 
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) =>
   new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', ...opts }).format(new Date(`${iso}T12:00:00+01:00`));
+
+/** From the church's former About Us page (wording kept; two typos corrected). */
+export const MISSION =
+  'To be an evangelistic caring family, committed to every member’s total fulfilment through teaching and creating an atmosphere of worship and ministry in partnership with the Holy Spirit.';
+export const VISION = 'To raise end-time models of integrity, power and purpose.';
+export const ETHICS = [
+  { t: 'Spirituality', d: 'We believe the spiritual gives meaning to the terrestrial.' },
+  { t: 'Punctuality', d: 'We respect and value time.' },
+  { t: 'Integrity', d: 'Our word, our bond.' },
+  { t: 'Purity', d: 'Without spot or wrinkle, we await the bridegroom.' },
+  { t: 'Service', d: 'The shortest route to greatness.' },
+  { t: 'Modesty & decency', d: 'We encourage beauty and decency.' },
+  { t: 'Excellence', d: 'Our standard of performance.' },
+  { t: 'Love', d: 'The base for all we do.' },
+];
+export const HISTORY = [
+  'On the 11th of November, 1986, troublesome Oluyemi, known by friends as “Olu Ijogbon” and later “Agbako”, had an encounter with God that changed his course and direction in life. The dramatic encounter was a major turning point as the former street fighter became a street preacher.',
+  'From that moment, God’s hand upon his life became evident as he was used of God in diverse ways and capacities — from his tertiary education, where he was President of the Evangelical Christian Union (ECU), through to serving as President of the Nigerian Christian Corpers’ Fellowship (NCCF), Borno State Chapter (1993/94).',
+  'Rev’d ‘Yemi Graceman Aduloju was ordained into the pastoral ministry of our Lord Jesus Christ in 1995 by the Presiding Pastor of Livingspring Chapel International, Pastor Femi Emmanuel, where he served as a pastor for about 11 years. Burning with a greater passion for service, like a steward who must give account of his stewardship, and with a mandate to show the power of God to this and the coming generation, and to raise models of integrity and power, he consulted and requested a release from his pastorate under the Chapel.',
+  'He was released on Sunday, 9th April 2006 — exactly 11 years after his commissioning on 9th April 1995. On Sunday, 16th April 2006, Lighthouse International Christian Centre was born.',
+];
