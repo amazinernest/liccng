@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useLive } from '@/components/live/useLive';
 import { Radio } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { ButtonLink } from '../ui/Button';
@@ -10,6 +11,8 @@ import { NAV, CHURCH, tel } from '@/lib/content';
 import { useMotion } from '../motion/MotionProvider';
 
 export function Header() {
+  const liveStatus = useLive();
+  const liveHref = liveStatus?.live ? liveStatus.href : CHURCH.live;
   const pathname = usePathname();
   const [dark, setDark] = useState(true);
   const [scrolled, setScrolled] = useState(false);
@@ -67,8 +70,8 @@ export function Header() {
           </nav>
 
           <div className="relative z-10 flex items-center gap-4">
-            <a href={CHURCH.live} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 py-2 text-sm xl:flex">
-              <Radio size={15} aria-hidden="true" /> Watch live
+            <a href={liveHref} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 py-2 text-sm xl:flex">
+              {liveStatus?.live ? <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" aria-hidden="true" /> : <Radio size={15} aria-hidden="true" />} {liveStatus?.live ? 'Live now' : 'Watch live'}
             </a>
             <Link href="/give" aria-current={active('/give') ? 'page' : undefined} className="link-u hidden py-2 text-sm md:block">Give</Link>
             <div className="hidden sm:block"><ButtonLink href="/visit" variant="signal" size="sm">Plan a visit</ButtonLink></div>
@@ -96,7 +99,7 @@ export function Header() {
             ))}
           </ul>
           <div className={`mt-auto grid gap-4 pt-10 transition-opacity delay-500 duration-500 ${menu ? 'opacity-100' : 'opacity-0'}`}>
-            <ButtonLink href={CHURCH.live} variant="signal" className="w-full justify-start">Watch the service live</ButtonLink>
+            <ButtonLink href={liveHref} variant="signal" className="w-full justify-start">{liveStatus?.live ? 'Live now — watch the service' : 'Watch the service live'}</ButtonLink>
             <div className="grid gap-1 text-sm text-mist">
               {CHURCH.phones.map((p) => <a key={p} href={tel(p)} className="num py-1 text-white">{p}</a>)}
               <a href={`mailto:${CHURCH.email}`} className="py-1 text-white">{CHURCH.email}</a>

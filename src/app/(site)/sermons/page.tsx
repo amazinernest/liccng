@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const channels = [
   { icon: MonitorPlay, t: 'YouTube channel', d: 'Every message and live service, all in one place. Subscribe for new uploads.', href: CHURCH.youtube.url, cta: 'youtube.com/@liccng' },
-  { icon: Radio, t: 'Watch live', d: 'Join Sunday and midweek services as they happen.', href: CHURCH.live, cta: 'live.liccng.org' },
+  { icon: Radio, t: 'Watch live', d: 'Join Sunday and midweek services as they happen.', href: CHURCH.live, cta: 'Live on YouTube' },
   { icon: Send, t: 'Sermons on Telegram', d: 'Listen back to past messages in the LICC sermons channel.', href: CHURCH.telegramSermons, cta: 't.me/liccsermons' },
   { icon: Smartphone, t: 'LICC mobile app', d: 'Take the church with you on Android.', href: CHURCH.app, cta: 'Google Play' },
 ];

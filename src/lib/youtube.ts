@@ -3,23 +3,16 @@ import { CHURCH, LATEST_MESSAGE, SERVICES } from './content';
 export type Video = { id: string; title: string; published: string; description: string };
 
 const CH = CHURCH.youtube.channelId;
+const UPLOADS = `UULF${CH.slice(2)}`; // uploaded videos only (no livestreams, no Shorts)
+const STREAMS = `UULV${CH.slice(2)}`; // livestreams only
 
 function decode(s: string) {
   return s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
 
-/**
- * Latest uploads from the church's YouTube channel via its public RSS feed (no API key needed).
- * Refreshed every 15 minutes, so a new sermon appears on the site shortly after it is uploaded.
- * Shorts are skipped. Falls back to LATEST_MESSAGE if YouTube can't be reached.
- */
-export async function getVideos(limit = 15): Promise<Video[]> {
-  try {
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CH}`, { next: { revalidate: 900 } });
-    if (!res.ok) throw new Error(`feed ${res.status}`);
-    const xml = await res.text();
-    const videos: Video[] = [];
-    for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+function parseFeed(xml: string): Video[] {
+  const videos: Video[] = [];
+  for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
       const e = m[1];
       const id = e.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1];
       const link = e.match(/<link[^>]*href="([^"]+)"/)?.[1] ?? '';
@@ -31,6 +24,19 @@ export async function getVideos(limit = 15): Promise<Video[]> {
         description: decode(e.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1] ?? '').trim(),
       });
     }
+  return videos.sort((a, b) => b.published.localeCompare(a.published));
+}
+
+/**
+ * Latest uploaded sermon videos from the church's YouTube channel, newest first, via YouTube's public
+ * feed of the channel's uploads (no API key needed). Livestream recordings and Shorts are excluded.
+ * Refreshed every 15 minutes. Falls back to LATEST_MESSAGE if YouTube can't be reached.
+ */
+export async function getVideos(limit = 15): Promise<Video[]> {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${UPLOADS}`, { next: { revalidate: 900 } });
+    if (!res.ok) throw new Error(`feed ${res.status}`);
+    const videos = parseFeed(await res.text());
     if (!videos.length) throw new Error('empty feed');
     return videos.slice(0, limit);
   } catch (err) {
@@ -38,6 +44,8 @@ export async function getVideos(limit = 15): Promise<Video[]> {
     return [{ id: LATEST_MESSAGE.youtubeId, title: `${LATEST_MESSAGE.title} — ${LATEST_MESSAGE.speaker}`, published: LATEST_MESSAGE.date, description: '' }];
   }
 }
+
+const UA = { 'accept-language': 'en-US,en;q=0.9', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' };
 
 export type LiveStatus = { live: boolean; source: 'youtube' | 'schedule' | 'none'; videoId?: string; title?: string; service?: string; href: string };
 
@@ -66,13 +74,21 @@ export async function getLiveStatus(): Promise<LiveStatus> {
   try {
     const res = await fetch(`https://www.youtube.com/channel/${CH}/live`, {
       next: { revalidate: 60 },
-      headers: { 'accept-language': 'en-US,en;q=0.9', 'user-agent': 'Mozilla/5.0 (compatible; LICC-website/1.0)' },
+      headers: UA,
     });
     const html = await res.text();
     const videoId = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/)?.[1];
     if (videoId && /"isLiveNow":\s*true/.test(html)) {
       const title = decode(html.match(/<meta name="title" content="([^"]*)"/)?.[1] ?? 'Live service');
       return { live: true, source: 'youtube', videoId, title, service, href: `https://www.youtube.com/watch?v=${videoId}` };
+    }
+    // The channel page doesn't always flag a stream (e.g. some streams are only reachable directly),
+    // so also check the channel's most recent livestreams from the last 18 hours.
+    const feed = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${STREAMS}`, { next: { revalidate: 60 } });
+    const recent = parseFeed(await feed.text()).filter((v) => Date.now() - Date.parse(v.published) < 18 * 3600_000).slice(0, 3);
+    for (const v of recent) {
+      const page = await (await fetch(`https://www.youtube.com/watch?v=${v.id}`, { next: { revalidate: 60 }, headers: UA })).text();
+      if (/"isLiveNow":\s*true/.test(page)) return { live: true, source: 'youtube', videoId: v.id, title: v.title, service, href: `https://www.youtube.com/watch?v=${v.id}` };
     }
   } catch (err) {
     console.error('[youtube] live check failed', err);

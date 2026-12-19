@@ -19,7 +19,7 @@ export const CHURCH = {
   phones: ['0906 999 4955', '0803 492 9739'],
   givingPhone: '0906 468 3242',
   extraPhone: '0904 537 6863',
-  live: 'https://live.liccng.org/',
+  live: 'https://www.youtube.com/@liccng/live',
   telegramSermons: 'https://t.me/liccsermons',
   app: 'https://play.google.com/store/apps/details?id=licc.mobile.app',
   lighthouse: 'http://liccng.com/',

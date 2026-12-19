@@ -30,7 +30,7 @@ export default function VisitPage() {
             {[
               { icon: Clock, t: 'Sunday services', d: 'School of the Spirit · 7:30 AM\nWorship Service · 8:30 AM' },
               { icon: MapPin, t: CHURCH.venue, d: CHURCH.address },
-              { icon: MonitorPlay, t: 'Can’t make it in person?', d: 'Every service is also online at live.liccng.org.' },
+              { icon: MonitorPlay, t: 'Can’t make it in person?', d: 'Every service is also streamed live on our YouTube channel.' },
             ].map((b) => (
               <div key={b.t} className="rounded-sm bg-card p-7 ring-1 ring-rule" data-reveal>
                 <b.icon className="text-emerald" aria-hidden="true" />

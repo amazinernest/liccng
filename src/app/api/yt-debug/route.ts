@@ -20,7 +20,10 @@ async function probe(url: string, headers: Record<string, string> = {}) {
 }
 export async function GET() {
   const ua = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept-language': 'en-US,en;q=0.9', cookie: 'CONSENT=YES+1; SOCS=CAI' };
+  const f = await (await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=UULV${S}`, { cache: 'no-store' })).text();
+  const ids = [...f.matchAll(/<yt:videoId>([^<]+)</g)].slice(0, 2).map((m) => m[1]);
   return NextResponse.json(await Promise.all([
+    ...ids.map((id) => probe(`https://www.youtube.com/watch?v=${id}`, ua)),
     probe(`https://www.youtube.com/channel/${CH}/live`),
     probe(`https://www.youtube.com/channel/${CH}/live`, ua),
     probe(`https://www.youtube.com/embed/live_stream?channel=${CH}`, ua),
