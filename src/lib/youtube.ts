@@ -1,4 +1,7 @@
 import { CHURCH, LATEST_MESSAGE, SERVICES } from './content';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import SEED from '@/data/youtube-seed.json';
 
 export type Video = { id: string; title: string; published: string; description: string };
 
@@ -32,16 +35,52 @@ function parseFeed(xml: string): Video[] {
  * feed of the channel's uploads (no API key needed). Livestream recordings and Shorts are excluded.
  * Refreshed every 15 minutes. Falls back to LATEST_MESSAGE if YouTube can't be reached.
  */
-export async function getVideos(limit = 15): Promise<Video[]> {
+// Last good sermon list: kept in memory and on disk, so a busy or failing YouTube never empties the page.
+const STORE = path.join(process.cwd(), '.next', 'cache', 'yt-uploads.json');
+let memory: { at: number; videos: Video[] } | null = null;
+
+async function lastGood(): Promise<Video[]> {
+  if (memory?.videos.length) return memory.videos;
   try {
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${UPLOADS}`, { next: { revalidate: 900 } });
-    if (!res.ok) throw new Error(`feed ${res.status}`);
-    const videos = parseFeed(await res.text());
+    const saved = JSON.parse(await readFile(STORE, 'utf8')) as Video[];
+    if (saved.length) return saved;
+  } catch { /* nothing saved yet */ }
+  return SEED as Video[];
+}
+
+async function fetchFeed(url: string, tries = 3, revalidate = 900): Promise<string> {
+  let last: unknown;
+  for (let i = 0; i < tries; i++) {
+    if (i) await new Promise((r) => setTimeout(r, i * 2500));
+    try {
+      // Retries add a harmless extra parameter so a cached "busy" answer isn't reused.
+      const res = await fetch(i ? `${url}&try=${i}` : url, { next: { revalidate }, headers: UA });
+      if (res.ok) return await res.text();
+      last = new Error(`feed ${res.status}`);
+    } catch (err) { last = err; }
+  }
+  throw last;
+}
+
+/**
+ * Latest uploaded sermon videos from the church's YouTube channel, newest first, via YouTube's public
+ * feed of the channel's uploads (no API key needed). Livestream recordings and Shorts are excluded.
+ * Fetched at most every 15 minutes; if YouTube is busy it retries, then shows the last good list.
+ */
+export async function getVideos(limit = 15): Promise<Video[]> {
+  if (memory && Date.now() - memory.at < 15 * 60_000) return memory.videos.slice(0, limit);
+  try {
+    const videos = parseFeed(await fetchFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${UPLOADS}`));
     if (!videos.length) throw new Error('empty feed');
+    memory = { at: Date.now(), videos };
+    writeFile(STORE, JSON.stringify(videos)).catch(() => {});
     return videos.slice(0, limit);
   } catch (err) {
-    console.error('[youtube] feed failed', err);
-    return [{ id: LATEST_MESSAGE.youtubeId, title: `${LATEST_MESSAGE.title} (${LATEST_MESSAGE.speaker})`, published: LATEST_MESSAGE.date, description: '' }];
+    console.error('[youtube] feed failed, showing last good list', err);
+    const videos = await lastGood();
+    // Try YouTube again in 5 minutes rather than on every visit.
+    memory = { at: Date.now() - 10 * 60_000, videos };
+    return videos.slice(0, limit);
   }
 }
 
@@ -107,25 +146,32 @@ export function serviceNow(now = new Date()): string | undefined {
  * Live status: first asks YouTube whether the channel is streaming right now; if YouTube can't
  * tell us, falls back to the service timetable so the "Live now" link still shows during services.
  */
+let liveMemo: { at: number; status: LiveStatus } | null = null;
+
 export async function getLiveStatus(): Promise<LiveStatus> {
+  // Ask YouTube at most once every 2 minutes, however many visitors are on the site.
+  if (liveMemo && Date.now() - liveMemo.at < 120_000) return liveMemo.status;
+  const status = await checkLive();
+  liveMemo = { at: Date.now(), status };
+  return status;
+}
+
+async function checkLive(): Promise<LiveStatus> {
   const service = serviceNow();
   try {
-    const res = await fetch(`https://www.youtube.com/channel/${CH}/live`, {
-      next: { revalidate: 60 },
-      headers: UA,
-    });
+    const res = await fetch(`https://www.youtube.com/channel/${CH}/live`, { cache: 'no-store', headers: UA });
     const html = await res.text();
     const videoId = html.match(/"videoDetails":\{"videoId":"([\w-]{11})"/)?.[1];
     if (videoId && isLivePage(html)) {
       const title = decode(html.match(/<meta name="title" content="([^"]*)"/)?.[1] ?? 'Live service');
       return { live: true, source: 'youtube', videoId, title, service, href: `https://www.youtube.com/watch?v=${videoId}` };
     }
-    // The channel page doesn't always flag a stream (e.g. some streams are only reachable directly),
-    // so also check the channel's most recent livestreams from the last 18 hours.
-    const feed = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${STREAMS}`, { next: { revalidate: 60 } });
-    const recent = parseFeed(await feed.text()).filter((v) => Date.now() - Date.parse(v.published) < 18 * 3600_000).slice(0, 3);
+    // The channel page doesn't always flag a stream, so also check livestreams started in the last 6 hours.
+    const recent = parseFeed(await fetchFeed(`https://www.youtube.com/feeds/videos.xml?playlist_id=${STREAMS}`, 1, 60))
+      .filter((v) => Date.now() - Date.parse(v.published) < 6 * 3600_000)
+      .slice(0, 2);
     for (const v of recent) {
-      const page = await (await fetch(`https://www.youtube.com/watch?v=${v.id}`, { next: { revalidate: 60 }, headers: UA })).text();
+      const page = await (await fetch(`https://www.youtube.com/watch?v=${v.id}`, { cache: 'no-store', headers: UA })).text();
       if (isLivePage(page)) return { live: true, source: 'youtube', videoId: v.id, title: v.title, service, href: `https://www.youtube.com/watch?v=${v.id}` };
     }
   } catch (err) {
